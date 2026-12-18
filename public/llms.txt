@@ -1,0 +1,18 @@
+# OpenLuau
+
+> Open-source libraries and developer tooling for Roblox and standalone Luau.
+
+## Libraries & Documentation
+
+- [Ion Documentation](https://openluau.org/ion/): Type-safe binary networking for Roblox and Luau.
+- [Ion LLMs Index](https://openluau.org/ion/llms.txt): Compact guide and API summary for Ion.
+- [Ion Full Docs for LLMs](https://openluau.org/ion/llms-full.txt): Full markdown documentation and API reference for Ion.
+- [Ion Doc Model JSON](https://openluau.org/ion/docmodel.json): Structured LuauDocs API metadata for Ion.
+- [Ion Benchmarks Explorer](https://openluau.org/ion/tools/benchmarks/): Interactive benchmark explorer for native and interpreter Luau runs.
+- [Ion Wire Frame Inspector](https://openluau.org/ion/tools/inspector/): Interactive Wire v0.2 batching and atomic validation inspector.
+
+## Links
+
+- Website: https://openluau.org
+- GitHub: https://github.com/OpenLuau
+- Privacy: https://openluau.org/privacy

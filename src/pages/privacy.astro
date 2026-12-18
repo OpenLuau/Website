@@ -1,0 +1,121 @@
+---
+import Base from "../layouts/Base.astro";
+import { ORG_GITHUB } from "../data/libraries.js";
+
+const summary = [
+	{ label: "Cookies", value: "None" },
+	{ label: "Third-party trackers", value: "None" },
+	{ label: "External font hosts", value: "None" },
+	{ label: "Analytics", value: "Cookieless" },
+];
+---
+
+<Base
+	title="Privacy - OpenLuau"
+	description="What openluau.org collects, how it is hosted on Cloudflare Pages, and what stays on your device."
+	currentPath="/privacy"
+>
+	<section class="page-section">
+		<div class="shell">
+			<div class="privacy">
+				<header class="privacy-head">
+					<h1 class="band-title">
+						What this site <span class="hl-brand">collects</span>
+					</h1>
+					<p class="privacy-claim">
+						openluau.org is a static documentation site with no accounts,
+						logins, or forms. Nothing you type or browse is sent to a backend
+						server.
+					</p>
+				</header>
+
+				<div class="privacy-card">
+					<dl class="privacy-specs">
+						{
+							summary.map((item) => (
+								<div class="privacy-spec">
+									<dt>{item.label}</dt>
+									<dd>{item.value}</dd>
+								</div>
+							))
+						}
+					</dl>
+
+					<div class="privacy-sections">
+						<section class="privacy-row">
+							<h2>Hosting</h2>
+							<div class="privacy-body">
+								<p>
+									Cloudflare Pages serves openluau.org and openluau.org/ion as
+									static files. Like any web host, Cloudflare receives standard
+									HTTP request metadata (IP address, user agent, and requested
+									path) for routing and security under the{" "}
+									<a
+										href="https://www.cloudflare.com/privacypolicy/"
+										target="_blank"
+										rel="noopener noreferrer"
+									>
+										Cloudflare Privacy Policy
+									</a>
+									.
+								</p>
+							</div>
+						</section>
+
+						<section class="privacy-row">
+							<h2>Analytics</h2>
+							<div class="privacy-body">
+								<p>
+									Cloudflare Web Analytics measures aggregate traffic and page
+									performance (page views, referrers, country, device type, and
+									load times) without cookies, fingerprinting, or cross-site
+									tracking.
+								</p>
+								<p>
+									If tracking protection or an ad blocker blocks the analytics
+									script, the site works identically.
+								</p>
+							</div>
+						</section>
+
+						<section class="privacy-row">
+							<h2>Assets &amp; storage</h2>
+							<div class="privacy-body">
+								<p>
+									Fonts, stylesheets, scripts, and benchmark charts on
+									openluau.org are self-hosted or inlined at build time. The
+									root site uses zero cookies and never writes to{" "}
+									<code>localStorage</code> or <code>sessionStorage</code>.
+								</p>
+								<p>
+									Documentation search and the interactive Ion tools under{" "}
+									<code>/ion/</code> run entirely in your browser. VitePress
+									under <code>/ion/</code> may store your light/dark theme
+									choice locally in <code>localStorage</code> if you toggle it.
+								</p>
+							</div>
+						</section>
+
+						<section class="privacy-row">
+							<h2>External links</h2>
+							<div class="privacy-body">
+								<p>
+									Links to{" "}
+									<a
+										href={ORG_GITHUB}
+										target="_blank"
+										rel="noopener noreferrer"
+									>
+										GitHub
+									</a>{" "}
+									or Roblox Creator Documentation leave openluau.org and follow
+									those services' own privacy policies.
+								</p>
+							</div>
+						</section>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+</Base>

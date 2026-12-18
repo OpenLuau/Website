@@ -1,0 +1,313 @@
+/* Navigation bar, pure-CSS theme toggle, and footer (M3E 1.5.0) */
+
+.topline {
+	position: fixed;
+	top: 0;
+	left: 0;
+	right: 0;
+	height: 4px;
+	z-index: 41;
+	background: var(--brand-gradient);
+}
+
+.nav {
+	position: fixed;
+	top: var(--space-4);
+	left: 0;
+	right: 0;
+	z-index: 40;
+	pointer-events: none;
+}
+
+.nav-bar {
+	position: relative;
+	pointer-events: auto;
+	width: fit-content;
+	max-width: 100%;
+	margin-inline: auto;
+	min-height: 56px;
+	display: flex;
+	align-items: center;
+	gap: var(--space-2);
+	padding: var(--space-2) var(--space-2) var(--space-2) var(--space-4);
+	border: 1px solid var(--line);
+	border-radius: var(--shape-pill-nav);
+	background: var(--surface-container);
+	box-shadow: var(--nav-shadow);
+	transition:
+		background-color var(--dur-effects) var(--spring-default-effects),
+		border-color var(--dur-effects) var(--spring-default-effects),
+		box-shadow var(--dur-effects) var(--spring-default-effects);
+}
+
+.nav-sep {
+	width: 1px;
+	height: 16px;
+	background: var(--line-2);
+	flex-shrink: 0;
+}
+
+.brand-link {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--space-2);
+	min-height: 40px;
+	padding: 0 var(--space-2) 0 var(--space-1);
+	border-radius: var(--shape-pill-sm);
+	font: var(--wt-title) 0.95rem/1 var(--display);
+	font-variation-settings: "ROND" var(--rond-title);
+	letter-spacing: -0.02em;
+	flex-shrink: 0;
+	transition:
+		background-color var(--dur-effects-fast) var(--spring-fast-effects),
+		border-radius var(--dur-spatial-fast) var(--spring-fast-spatial);
+}
+
+.brand-link:hover {
+	background: color-mix(in oklab, var(--bone) var(--state-hover), transparent);
+}
+
+.brand-link:active {
+	border-radius: var(--shape-sm);
+}
+
+.brand-link img {
+	width: 24px;
+	height: 24px;
+	flex-shrink: 0;
+}
+
+.nav-links {
+	display: flex;
+	align-items: center;
+	gap: var(--space-1);
+}
+
+.nav-links a {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--space-1);
+	min-height: 40px;
+	padding: 0 var(--space-3);
+	border-radius: var(--shape-pill-sm);
+	font: var(--wt-medium) 0.875rem/1 var(--body);
+	font-variation-settings: "ROND" var(--rond-label);
+	color: var(--ash);
+	white-space: nowrap;
+	transition:
+		background-color var(--dur-effects-fast) var(--spring-fast-effects),
+		color var(--dur-effects-fast) var(--spring-fast-effects),
+		border-radius var(--dur-spatial-fast) var(--spring-fast-spatial);
+}
+
+.nav-links a:hover {
+	color: var(--bone);
+	background: color-mix(in oklab, var(--bone) var(--state-hover), transparent);
+}
+
+.nav-links a:active {
+	border-radius: var(--shape-sm);
+	background: color-mix(in oklab, var(--bone) var(--state-press), transparent);
+}
+
+.nav-links a[aria-current="page"] {
+	color: var(--bone);
+	background: var(--surface-highest);
+}
+
+/* Pure-CSS zero-storage theme toggle */
+.theme-toggle-input {
+	position: absolute;
+	opacity: 0;
+	width: 1px;
+	height: 1px;
+	pointer-events: none;
+}
+
+.theme-toggle {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 40px;
+	height: 40px;
+	border-radius: var(--shape-pill-sm);
+	color: var(--ash);
+	cursor: pointer;
+	flex-shrink: 0;
+	transition:
+		background-color var(--dur-effects-fast) var(--spring-fast-effects),
+		color var(--dur-effects-fast) var(--spring-fast-effects),
+		border-radius var(--dur-spatial-fast) var(--spring-fast-spatial);
+}
+
+.theme-toggle:hover {
+	color: var(--bone);
+	background: color-mix(in oklab, var(--bone) var(--state-hover), transparent);
+}
+
+.theme-toggle:active {
+	border-radius: var(--shape-sm);
+	background: color-mix(in oklab, var(--bone) var(--state-press), transparent);
+}
+
+.theme-toggle-input:focus-visible + .theme-toggle {
+	outline: var(--focus-width) solid var(--accent-text);
+	outline-offset: var(--focus-offset);
+}
+
+.theme-icon {
+	width: 20px;
+	height: 20px;
+}
+
+/* Dark default shows sun icon (click for light) */
+.theme-icon-moon {
+	display: none;
+}
+
+@media (prefers-color-scheme: light) {
+	.theme-icon-sun {
+		display: none;
+	}
+	.theme-icon-moon {
+		display: block;
+	}
+}
+
+:root:has(#theme-toggle:checked) .theme-icon-sun {
+	display: none;
+}
+
+:root:has(#theme-toggle:checked) .theme-icon-moon {
+	display: block;
+}
+
+@media (prefers-color-scheme: light) {
+	:root:has(#theme-toggle:checked) .theme-icon-sun {
+		display: block;
+	}
+	:root:has(#theme-toggle:checked) .theme-icon-moon {
+		display: none;
+	}
+}
+
+/* Footer */
+.foot {
+	margin-top: var(--space-16);
+	border-top: 1px solid var(--line);
+	background: var(--surface-low);
+	padding-block: var(--space-10);
+}
+
+.foot-inner {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-6);
+}
+
+.foot-top {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--space-4);
+}
+
+.foot-brand {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--space-3);
+	font: var(--wt-title) 1rem/1 var(--display);
+	font-variation-settings: "ROND" var(--rond-title);
+	letter-spacing: -0.02em;
+}
+
+.foot-brand img {
+	width: 24px;
+	height: 24px;
+}
+
+.foot-links {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--space-2) var(--space-5);
+	font-size: 0.875rem;
+	color: var(--ash);
+}
+
+.foot-links a {
+	min-height: 40px;
+	display: inline-flex;
+	align-items: center;
+	transition: color var(--dur-effects-fast) var(--spring-fast-effects);
+}
+
+.foot-links a:hover {
+	color: var(--bone);
+}
+
+.foot-legal {
+	margin: 0;
+	padding-top: var(--space-4);
+	border-top: 1px solid var(--line);
+	font-size: 0.8125rem;
+	line-height: 1.5;
+	color: var(--ash-dim);
+}
+
+@media (max-width: 639px) {
+	.nav {
+		top: var(--space-3);
+	}
+
+	.nav-bar {
+		padding: var(--space-1) var(--space-2) var(--space-1) var(--space-2);
+		gap: var(--space-1);
+	}
+
+	.nav-sep,
+	.brand-name {
+		display: none;
+	}
+
+	.brand-link {
+		min-height: 44px;
+		padding: 0 var(--space-2);
+	}
+
+	.nav-links {
+		gap: 0;
+	}
+
+	.nav-links a {
+		min-height: 44px;
+		padding: 0 var(--space-2);
+		font-size: 0.8125rem;
+	}
+
+	.theme-toggle {
+		width: 44px;
+		height: 44px;
+	}
+
+	.foot-links a {
+		min-height: 48px;
+	}
+}
+
+@media (max-width: 479px) {
+	.nav-links .nav-hide-xs {
+		display: none;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.brand-link,
+	.nav-links a,
+	.theme-toggle {
+		transition:
+			background-color var(--dur-effects-fast) var(--spring-fast-effects),
+			color var(--dur-effects-fast) var(--spring-fast-effects);
+	}
+}

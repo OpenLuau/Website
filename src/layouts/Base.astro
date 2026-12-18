@@ -1,0 +1,167 @@
+---
+import { Font } from "astro:assets";
+import "../styles/style.css";
+import { ORG_GITHUB, SITE_URL } from "../data/libraries.js";
+
+interface Props {
+	title: string;
+	description: string;
+	currentPath?: string;
+}
+
+const { title, description, currentPath = "/" } = Astro.props;
+
+const canonical = new URL(
+	Astro.url.pathname.replace(/\/index\.html$/, "/").replace(/\.html$/, ""),
+	Astro.site ?? SITE_URL,
+).href;
+const socialCard = new URL("/og.png", Astro.site ?? SITE_URL).href;
+const navPrefix = currentPath === "/" ? "" : "/";
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>{title}</title>
+		<meta name="description" content={description} />
+		<meta name="color-scheme" content="dark light" />
+		<meta
+			name="theme-color"
+			content="#08090b"
+			media="(prefers-color-scheme: dark)"
+		/>
+		<meta
+			name="theme-color"
+			content="#f8f9fc"
+			media="(prefers-color-scheme: light)"
+		/>
+		<meta property="og:type" content="website" />
+		<meta property="og:site_name" content="OpenLuau" />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta property="og:url" content={canonical} />
+		<meta property="og:image" content={socialCard} />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:title" content={title} />
+		<meta name="twitter:description" content={description} />
+		<meta name="twitter:image" content={socialCard} />
+		<link rel="canonical" href={canonical} />
+		<link rel="icon" type="image/svg+xml" href="/img/openluau-mark.svg" />
+		<Font cssVariable="--font-sans" preload />
+		<Font cssVariable="--font-mono" preload />
+		<script>
+			import "../scripts/chrome.js";
+		</script>
+	</head>
+
+	<body>
+		<a class="skip-link" href="#main">Skip to content</a>
+		<div class="topline" aria-hidden="true"></div>
+
+		<header class="nav">
+			<div class="shell">
+				<div class="nav-bar">
+					<a href="/" class="brand-link" aria-label="OpenLuau home">
+						<img
+							src="/img/openluau-mark.svg"
+							alt=""
+							width="24"
+							height="24"
+						/>
+						<span class="brand-name">OpenLuau</span>
+					</a>
+					<span class="nav-sep" aria-hidden="true"></span>
+					<nav class="nav-links" aria-label="Site navigation">
+						<a href={`${navPrefix}#libraries`}>Libraries</a>
+						<a href="/ion/">Ion Docs</a>
+						<a href={`${navPrefix}#about`} class="nav-hide-xs">About</a>
+						<a href={ORG_GITHUB} target="_blank" rel="noopener noreferrer">
+							GitHub
+						</a>
+					</nav>
+					<span class="nav-sep" aria-hidden="true"></span>
+					<input
+						type="checkbox"
+						id="theme-toggle"
+						class="theme-toggle-input"
+						aria-label="Toggle light and dark theme"
+					/>
+					<label
+						for="theme-toggle"
+						class="theme-toggle"
+						title="Toggle color theme"
+					>
+						<svg
+							class="theme-icon theme-icon-sun"
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="2"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+							aria-hidden="true"
+						>
+							<circle cx="12" cy="12" r="4"></circle>
+							<path
+								d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"
+							></path>
+						</svg>
+						<svg
+							class="theme-icon theme-icon-moon"
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="2"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+							aria-hidden="true"
+						>
+							<path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a6.8 6.8 0 0 0 11 11Z"
+							></path>
+						</svg>
+					</label>
+				</div>
+			</div>
+		</header>
+
+		<main id="main" tabindex="-1">
+			<slot />
+		</main>
+
+		<footer class="foot">
+			<div class="shell foot-inner">
+				<div class="foot-top">
+					<a href="/" class="foot-brand">
+						<img
+							src="/img/openluau-mark.svg"
+							alt=""
+							width="24"
+							height="24"
+						/>
+						<span>OpenLuau</span>
+					</a>
+					<nav class="foot-links" aria-label="Footer links">
+						<a href="/#libraries">Libraries</a>
+						<a href="/ion/">Ion Docs</a>
+						<a href="/ion/tools/benchmarks/">Benchmarks</a>
+						<a href="/ion/tools/inspector/">Frame Inspector</a>
+						<a href={ORG_GITHUB} target="_blank" rel="noopener noreferrer">
+							GitHub
+						</a>
+						<a href="/privacy">Privacy</a>
+						<a href="/llms.txt">llms.txt</a>
+					</nav>
+				</div>
+				<p class="foot-legal">
+					OpenLuau is an independent open-source foundation for the Luau
+					ecosystem. Not affiliated with or endorsed by Roblox Corporation. Luau
+					and Roblox are trademarks of Roblox Corporation.
+				</p>
+			</div>
+		</footer>
+	</body>
+</html>

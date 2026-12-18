@@ -1,0 +1,347 @@
+/* openluau.org design tokens - Material 3 Expressive (1.5.0)
+ * Monochrome obsidian ink dark surface ladder paired with a crisp neutral-cool
+ * light surface ladder and OpenLuau's blue brand spectrum (#3355FF, #0088FF, #55CCFF). */
+
+:root {
+	/* Brand colors (exact OpenLuau / Ion mark hues) */
+	--brand-cobalt: #3355ff;
+	--brand-azure: #0088ff;
+	--brand-cyan: #55ccff;
+
+	/* Accessible interactive & text accent roles (dark default) */
+	--primary: #0068d6;
+	--on-primary: #ffffff;
+	--accent-text: #55ccff;
+	--accent-link: #60a5fa;
+	--accent-surface: color-mix(in oklab, var(--brand-azure) 14%, var(--surface-container));
+	--accent-border: color-mix(in oklab, var(--brand-azure) 34%, var(--line));
+
+	--brand-gradient: linear-gradient(
+		90deg,
+		var(--brand-cyan) 0%,
+		var(--brand-azure) 52%,
+		var(--brand-cobalt) 100%
+	);
+	--hero-text-gradient: linear-gradient(100deg, #55ccff 0%, #38a5ff 55%, #5b7bff 100%);
+
+	/* Monochrome obsidian ink tonal surface ladder (dark default) */
+	--ink: #08090b;
+	--surface-low: #0b0c10;
+	--surface-container: #111319;
+	--surface-high: #171a22;
+	--surface-highest: #202430;
+	--line: #1d212b;
+	--line-2: #2a303f;
+	--bone: #e9eaee;
+	--ash: #98a0b0;
+	--ash-dim: #7f8899;
+
+	/* Syntax highlighting tokens (WCAG AA on --surface-low) */
+	--syn-kw: #7cc4ff;
+	--syn-fn: #55ccff;
+	--syn-str: #7ee2b8;
+	--syn-num: #fbbf24;
+	--syn-type: #a5b4fc;
+	--syn-comment: #7f8899;
+
+	/* Language dot */
+	--lang-luau: #55ccff;
+
+	/* Typography */
+	--body: var(--font-sans);
+	--display: var(--font-sans);
+	--mono: var(--font-mono);
+	--rond-body: 0;
+	--rond-label: 50;
+	--rond-title: 76;
+	--rond-display: 86;
+	--wt-regular: 440;
+	--wt-medium: 540;
+	--wt-emphasized: 620;
+	--wt-title: 700;
+	--wt-display: 760;
+
+	/* 4px / 8px spacing scale & M3E 1.5.0 10-step corner radii */
+	--shell: 1160px;
+	--gutter: clamp(20px, 4vw, 48px);
+	--space-1: 4px;
+	--space-2: 8px;
+	--space-3: 12px;
+	--space-4: 16px;
+	--space-5: 20px;
+	--space-6: 24px;
+	--space-7: 28px;
+	--space-8: 32px;
+	--space-10: 40px;
+	--space-12: 48px;
+	--space-16: 64px;
+
+	--shape-none: 0px;
+	--shape-xs: 4px;
+	--shape-sm: 8px;
+	--shape-md: 12px;
+	--shape-lg: 16px;
+	--shape-lg-inc: 20px;
+	--shape-xl: 28px;
+	--shape-xl-inc: 32px;
+	--shape-2xl: 48px;
+	--shape-full: 9999px;
+	--shape-pill-nav: 28px;
+	--shape-pill-btn: 24px;
+	--shape-pill-sm: 20px;
+
+	/* M3E 1.5.0 state layer opacities (8 / 10 / 10 / 16) */
+	--state-hover: 8%;
+	--state-focus: 10%;
+	--state-press: 10%;
+	--state-drag: 16%;
+	--focus-width: 3px;
+	--focus-offset: 2px;
+
+	/* Scoped floating overlay elevation only (navbar) */
+	--nav-shadow: 0 12px 32px -12px rgb(0 0 0 / 0.62);
+
+	/* Scoped hero medallion ambient halo */
+	--halo-a: rgb(0 136 255 / 0.22);
+	--halo-b: rgb(85 204 255 / 0.14);
+	--medallion-fill: #151b2a;
+	--wave-dot: rgb(85 204 255 / 0.24);
+	--wave-dot-strong: rgb(51 85 255 / 0.34);
+
+	/* M3E 1.5.0 MotionScheme.expressive() springs */
+	--dur-effects-fast: 140ms;
+	--dur-effects: 210ms;
+	--dur-effects-slow: 300ms;
+	--dur-spatial-fast: 350ms;
+	--dur-spatial: 410ms;
+	--dur-spatial-slow: 570ms;
+
+	--spring-fast-spatial: linear(
+		0,
+		0.0716,
+		0.2381,
+		0.4404,
+		0.6378,
+		0.806,
+		0.9342,
+		1.0211,
+		1.0713,
+		1.0924,
+		1.0931,
+		1.0812,
+		1.0632,
+		1.0438,
+		1.0263,
+		1.0121,
+		1.0018,
+		0.9953,
+		0.992,
+		0.991,
+		0.9916,
+		0.9931,
+		0.9949,
+		0.9967,
+		1
+	);
+	--spring-default-spatial: linear(
+		0,
+		0.0464,
+		0.1548,
+		0.2905,
+		0.4305,
+		0.5612,
+		0.6753,
+		0.77,
+		0.8451,
+		0.9024,
+		0.9443,
+		0.9737,
+		0.9932,
+		1.0052,
+		1.0118,
+		1.0147,
+		1.0151,
+		1.0141,
+		1.0123,
+		1.0102,
+		1.0081,
+		1.0061,
+		1.0045,
+		1.0031,
+		1
+	);
+	--spring-fast-effects: linear(
+		0,
+		0.0511,
+		0.1625,
+		0.2932,
+		0.4213,
+		0.5366,
+		0.635,
+		0.7162,
+		0.7817,
+		0.8335,
+		0.8739,
+		0.9051,
+		0.929,
+		0.9471,
+		0.9607,
+		0.9709,
+		0.9786,
+		0.9843,
+		0.9885,
+		0.9916,
+		0.9938,
+		0.9955,
+		0.9967,
+		0.9976,
+		1
+	);
+	--spring-default-effects: linear(
+		0,
+		0.0487,
+		0.1558,
+		0.2826,
+		0.4082,
+		0.5221,
+		0.6204,
+		0.7023,
+		0.7689,
+		0.8222,
+		0.8641,
+		0.8968,
+		0.922,
+		0.9414,
+		0.9561,
+		0.9672,
+		0.9756,
+		0.9819,
+		0.9866,
+		0.9901,
+		0.9927,
+		0.9946,
+		0.9961,
+		0.9971,
+		1
+	);
+
+	color-scheme: dark;
+	accent-color: var(--primary);
+	scrollbar-color: var(--line-2) var(--ink);
+}
+
+/* M3 Expressive Light Mode: crisp neutral-cool surface ladder + WCAG AA blue roles */
+@media (prefers-color-scheme: light) {
+	:root {
+		color-scheme: light;
+		--ink: #f8f9fc;
+		--surface-low: #f2f4fa;
+		--surface-container: #ebeff7;
+		--surface-high: #e2e7f2;
+		--surface-highest: #d6deec;
+		--line: #ccd3e3;
+		--line-2: #b6c0d6;
+		--bone: #0c0e14;
+		--ash: #475066;
+		--ash-dim: #58627a;
+		--accent-text: #0057c2;
+		--accent-link: #0057c2;
+		--accent-surface: color-mix(in oklab, var(--brand-azure) 12%, var(--surface-container));
+		--accent-border: color-mix(in oklab, var(--brand-azure) 30%, var(--line));
+		--hero-text-gradient: linear-gradient(100deg, #2545eb 0%, #0068d6 58%, #0077e6 100%);
+		--syn-kw: #0057c2;
+		--syn-fn: #0066b8;
+		--syn-str: #0d6e4f;
+		--syn-num: #9a5200;
+		--syn-type: #3b46c4;
+		--syn-comment: #58627a;
+		--lang-luau: #0068d6;
+		--nav-shadow:
+			0 10px 28px -12px rgb(12 14 20 / 0.16),
+			0 1px 3px rgb(12 14 20 / 0.06);
+		--halo-a: rgb(0 136 255 / 0.14);
+		--halo-b: rgb(51 85 255 / 0.1);
+		--medallion-fill: #e2e8f6;
+		--wave-dot: rgb(0 104 214 / 0.18);
+		--wave-dot-strong: rgb(51 85 255 / 0.22);
+	}
+}
+
+/* Zero-storage manual toggle flips away from the system theme */
+:root:has(#theme-toggle:checked) {
+	color-scheme: light;
+	--ink: #f8f9fc;
+	--surface-low: #f2f4fa;
+	--surface-container: #ebeff7;
+	--surface-high: #e2e7f2;
+	--surface-highest: #d6deec;
+	--line: #ccd3e3;
+	--line-2: #b6c0d6;
+	--bone: #0c0e14;
+	--ash: #475066;
+	--ash-dim: #58627a;
+	--accent-text: #0057c2;
+	--accent-link: #0057c2;
+	--accent-surface: color-mix(in oklab, var(--brand-azure) 12%, var(--surface-container));
+	--accent-border: color-mix(in oklab, var(--brand-azure) 30%, var(--line));
+	--hero-text-gradient: linear-gradient(100deg, #2545eb 0%, #0068d6 58%, #0077e6 100%);
+	--syn-kw: #0057c2;
+	--syn-fn: #0066b8;
+	--syn-str: #0d6e4f;
+	--syn-num: #9a5200;
+	--syn-type: #3b46c4;
+	--syn-comment: #58627a;
+	--lang-luau: #0068d6;
+	--nav-shadow:
+		0 10px 28px -12px rgb(12 14 20 / 0.16),
+		0 1px 3px rgb(12 14 20 / 0.06);
+	--halo-a: rgb(0 136 255 / 0.14);
+	--halo-b: rgb(51 85 255 / 0.1);
+	--medallion-fill: #e2e8f6;
+	--wave-dot: rgb(0 104 214 / 0.18);
+	--wave-dot-strong: rgb(51 85 255 / 0.22);
+}
+
+@media (prefers-color-scheme: light) {
+	:root:has(#theme-toggle:checked) {
+		color-scheme: dark;
+		--ink: #08090b;
+		--surface-low: #0b0c10;
+		--surface-container: #111319;
+		--surface-high: #171a22;
+		--surface-highest: #202430;
+		--line: #1d212b;
+		--line-2: #2a303f;
+		--bone: #e9eaee;
+		--ash: #98a0b0;
+		--ash-dim: #7f8899;
+		--accent-text: #55ccff;
+		--accent-link: #60a5fa;
+		--accent-surface: color-mix(in oklab, var(--brand-azure) 14%, var(--surface-container));
+		--accent-border: color-mix(in oklab, var(--brand-azure) 34%, var(--line));
+		--hero-text-gradient: linear-gradient(100deg, #55ccff 0%, #38a5ff 55%, #5b7bff 100%);
+		--syn-kw: #7cc4ff;
+		--syn-fn: #55ccff;
+		--syn-str: #7ee2b8;
+		--syn-num: #fbbf24;
+		--syn-type: #a5b4fc;
+		--syn-comment: #7f8899;
+		--lang-luau: #55ccff;
+		--nav-shadow: 0 12px 32px -12px rgb(0 0 0 / 0.62);
+		--halo-a: rgb(0 136 255 / 0.22);
+		--halo-b: rgb(85 204 255 / 0.14);
+		--medallion-fill: #151b2a;
+		--wave-dot: rgb(85 204 255 / 0.24);
+		--wave-dot-strong: rgb(51 85 255 / 0.34);
+	}
+}
+
+/* Reduced motion: degrade spatial overshoot to critically damped effects */
+@media (prefers-reduced-motion: reduce) {
+	:root {
+		--spring-fast-spatial: var(--spring-fast-effects);
+		--spring-default-spatial: var(--spring-default-effects);
+		--dur-spatial-fast: 140ms;
+		--dur-spatial: 210ms;
+	}
+}

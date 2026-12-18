@@ -1,0 +1,7 @@
+dist/
+.astro/
+.cache/
+node_modules/
+bun.lock
+*.log
+.DS_Store

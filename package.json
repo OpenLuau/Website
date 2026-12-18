@@ -1,0 +1,20 @@
+{
+	"name": "openluau.org",
+	"private": true,
+	"version": "0.1.0",
+	"type": "module",
+	"scripts": {
+		"dev": "astro dev",
+		"build": "astro build && node scripts/build-docs.mjs",
+		"build:site": "astro build",
+		"preview": "astro preview",
+		"card": "$(command -v chromium || command -v google-chrome-stable || command -v google-chrome) --headless --force-device-scale-factor=2 --window-size=1200,630 --hide-scrollbars --screenshot=node_modules/.card@2x.png src/assets/card.html && magick node_modules/.card@2x.png -filter Lanczos -resize 1200x630 -strip public/og.png && rm node_modules/.card@2x.png"
+	},
+	"devDependencies": {
+		"astro": "7.4.14",
+		"shiki": "^4.6.0"
+	},
+	"dependencies": {
+		"@astrojs/sitemap": "3.7.7"
+	}
+}

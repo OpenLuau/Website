@@ -1,0 +1,30 @@
+---
+import Base from "../layouts/Base.astro";
+import OpenLuauMedallion from "../components/OpenLuauMedallion.astro";
+---
+
+<Base
+	title="404 - OpenLuau"
+	description="Page not found on openluau.org."
+	currentPath="/404"
+>
+	<section class="page-section">
+		<div class="shell error-grid">
+			<div class="error-copy">
+				<h1 class="hero-title">
+					Page <span class="hl-brand">not found.</span>
+				</h1>
+				<p class="hero-lede">
+					Nothing lives at this URL. Return to OpenLuau or open the Ion
+					documentation.
+				</p>
+				<div class="hero-actions">
+					<a href="/" class="btn btn-primary">Back to home</a>
+					<a href="/ion/" class="btn btn-tonal">Ion Docs</a>
+				</div>
+			</div>
+
+			<OpenLuauMedallion decorative />
+		</div>
+	</section>
+</Base>
